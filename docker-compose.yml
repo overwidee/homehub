@@ -1,0 +1,79 @@
+services:
+  hub:
+    build:
+      context: ./hub/HomeHub
+      dockerfile: Dockerfile
+    container_name: homehub-hub
+    restart: unless-stopped
+    ports:
+      - "8787:8080"
+    environment:
+      ASPNETCORE_URLS: http://+:8080
+      HUB_PAIRING_CODE: ${HUB_PAIRING_CODE:-123456}
+      HUB_AGENT_KEY: ${HUB_AGENT_KEY:-change-me-agent-key}
+      HUB_NAME: ${HUB_NAME:-Дом}
+      HUB_DATA_DIR: /data
+      TVREMOTE_URL: http://tvremote:8000
+      ROUTER_URL: http://router:8000
+      WEBOSTV_URL: http://webostv:8000
+      BELTELECOM_URL: http://beltelecom:8000
+    volumes:
+      - homehub-data:/data
+    depends_on:
+      - tvremote
+      - router
+      - webostv
+      - beltelecom
+
+  tvremote:
+    build:
+      context: ./tvremote
+      dockerfile: Dockerfile
+    container_name: homehub-tvremote
+    restart: unless-stopped
+    environment:
+      TVREMOTE_DATA_DIR: /data
+    volumes:
+      - tvremote-data:/data
+
+  router:
+    build:
+      context: ./router
+      dockerfile: Dockerfile
+    container_name: homehub-router
+    restart: unless-stopped
+    environment:
+      TPLINK_HOST: ${TPLINK_HOST:-http://192.168.1.19}
+      TPLINK_USERNAME: ${TPLINK_USERNAME:-admin}
+      TPLINK_PASSWORD: ${TPLINK_PASSWORD:-}
+      TPLINK_POLL_SECONDS: ${TPLINK_POLL_SECONDS:-45}
+      ROUTER_NAME: ${ROUTER_NAME:-TP-Link Archer C80}
+
+  webostv:
+    build:
+      context: ./webostv
+      dockerfile: Dockerfile
+    container_name: homehub-webostv
+    restart: unless-stopped
+    environment:
+      WEBOSTV_DATA_DIR: /data
+    volumes:
+      - webostv-data:/data
+
+  beltelecom:
+    build:
+      context: ./beltelecom
+      dockerfile: Dockerfile
+    container_name: homehub-beltelecom
+    restart: unless-stopped
+    environment:
+      BELTELECOM_HOST: ${BELTELECOM_HOST:-http://192.168.1.1}
+      BELTELECOM_USERNAME: ${BELTELECOM_USERNAME:-admin}
+      BELTELECOM_PASSWORD: ${BELTELECOM_PASSWORD:-}
+      BELTELECOM_POLL_SECONDS: ${BELTELECOM_POLL_SECONDS:-60}
+      BELTELECOM_NAME: ${BELTELECOM_NAME:-Beltelecom TS-4224}
+
+volumes:
+  homehub-data:
+  tvremote-data:
+  webostv-data:

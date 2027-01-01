@@ -1,0 +1,40 @@
+# Секреты и локальная конфигурация (не коммитить!)
+.env
+.env.*
+!.env.example
+**/agent.json
+*.pem
+*.key
+*.p12
+*.jks
+*.pfx
+*.log
+
+# Данные хаба (state.json с токенами, метаданными и связями)
+hub/HomeHub/data/
+**/data/state.json
+
+# .NET
+**/bin/
+**/obj/
+*.user
+
+# Android / Gradle
+**/.gradle/
+**/.kotlin/
+**/local.properties
+android/app/build/
+android/build/
+android/.idea/
+*.iml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Прочее
+.DS_Store
+Thumbs.db
+node_modules/
